@@ -1,0 +1,29 @@
+{
+  "project_number": "#010",
+  "repository_name": "juridiff",
+  "display_name": "Juridiff",
+  "tagline": "Side-by-Side Legal Contract Redline Comparator & Risk Triage Studio",
+  "created_by": "Lucas Brito Maia & Lukie Labs",
+  "portfolio_url": "https://lukie.com.br",
+  "linkedin_url": "https://linkedin.com/in/lucasbritomaia",
+  "replaces_commercial_software": "Litera Compare & Draftable Legal ($25\u2013$65/mo)",
+  "category": "Privacy-First Document & Media Studio",
+  "tech_stack": [
+    "LCS Dynamic Programming Diff",
+    "Client-Side DOCX XML Extractor",
+    "DecompressionStream",
+    "Legal Risk Classifier",
+    "Vanilla CSS"
+  ],
+  "github_topics": [
+    "contract-redline",
+    "legaltech",
+    "diff-viewer",
+    "docx-parser",
+    "privacy-first",
+    "lukie-labs"
+  ],
+  "license": "MIT",
+  "entry_html": "index.html",
+  "test_command": "npm test"
+}

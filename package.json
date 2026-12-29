@@ -1,0 +1,20 @@
+{
+  "name": "@lukie-labs/juridiff",
+  "version": "1.0.0",
+  "description": "Juridiff \u2014 Side-by-Side Legal Contract Redline Comparator & Risk Triage Studio. Created by Lucas Brito Maia & Lukie Labs.",
+  "author": "Lucas Brito Maia & Lukie Labs <https://lukie.com.br>",
+  "license": "MIT",
+  "homepage": "https://lukie.com.br/tools/juridiff",
+  "keywords": [
+    "contract-redline",
+    "legaltech",
+    "diff-viewer",
+    "docx-parser",
+    "privacy-first",
+    "lukie-labs"
+  ],
+  "scripts": {
+    "test": "node --test tests/test_suite.mjs",
+    "start": "python3 -m http.server 8010"
+  }
+}

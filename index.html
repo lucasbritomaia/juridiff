@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juridiff — Side-by-Side Legal Contract Redline &amp; Risk Triage | Created by Lucas Brito Maia &amp; Lukie Labs</title>
+  <meta name="description" content="Client-side legal contract and DOCX redline comparator categorizing counterparty edits to pricing, deadlines, IP, and liability. Created by Lucas Brito Maia &amp; Lukie Labs." />
+  <meta name="author" content="Lucas Brito Maia &amp; Lukie Labs" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="ll-topbar">
+    <div class="ll-brand">
+      <a class="ll-hub-link" href="../index.html">← Lukie Labs Hub</a>
+      <img src="./assets/icon.svg" alt="Juridiff Logo" width="28" height="28" style="border-radius:6px;" />
+      <span class="ll-proj-id">#010 // JURIDIFF</span>
+    </div>
+    <div class="ll-author-tag">
+      <span>Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong></span>
+      <span>•</span>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a>
+      <span>•</span>
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="ll-shell">
+    <section class="ll-hero">
+      <div>
+        <h1>Juridiff Contract Redline &amp; Risk Triage Comparator</h1>
+        <p class="ll-hero-sub">
+          Detect silent counterparty edits across Master Services Agreements, NDAs, and leases. Parses <code>.DOCX</code> and text locally and flags hidden monetary, deadline, and liability mutations.
+        </p>
+      </div>
+      <div class="ll-telemetry-strip">
+        <div class="ll-readout">Clause Edits: <span id="jd-edit-count" class="val">0</span></div>
+        <div class="ll-readout">High-Risk Flags: <span id="jd-high-risk" class="val">0</span></div>
+      </div>
+    </section>
+
+    <div class="jd-layout">
+      <section class="ll-panel" aria-label="Contract comparison workspace">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Synchronized Bilateral Redline Viewer</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <label class="ll-btn" for="jd-file-a" style="margin:0; font-size:0.75rem; padding:0.32rem 0.65rem;">Import Original (.DOCX/.TXT)</label>
+            <input id="jd-file-a" type="file" accept=".txt,.md,.docx" hidden />
+            <label class="ll-btn" for="jd-file-b" style="margin:0; font-size:0.75rem; padding:0.32rem 0.65rem;">Import Revised (.DOCX/.TXT)</label>
+            <input id="jd-file-b" type="file" accept=".txt,.md,.docx" hidden />
+            <button id="jd-export-report" class="ll-btn ll-btn-primary" type="button" style="font-size:0.76rem; padding:0.34rem 0.75rem;">Export Audit Report ↓</button>
+          </div>
+        </div>
+        <div class="ll-panel-body">
+          <div class="jd-inputs">
+            <div>
+              <label class="ll-label" for="jd-src-a">Baseline Sent Version (v1.0)</label>
+              <textarea id="jd-src-a" class="ll-textarea" rows="7" spellcheck="false"></textarea>
+            </div>
+            <div>
+              <label class="ll-label" for="jd-src-b">Counterparty Returned Draft (v1.1)</label>
+              <textarea id="jd-src-b" class="ll-textarea" rows="7" spellcheck="false"></textarea>
+            </div>
+          </div>
+          <div class="jd-panes">
+            <div>
+              <div class="ll-label">Baseline Redline (Deletions Highlighted)</div>
+              <div id="jd-pane-left" class="jd-doc-pane"></div>
+            </div>
+            <div>
+              <div class="ll-label">Counterparty Redline (Additions Highlighted)</div>
+              <div id="jd-pane-right" class="jd-doc-pane"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="ll-panel" aria-label="Automated legal risk triage">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Clause Risk Triage</h2>
+        </div>
+        <div class="ll-panel-body">
+          <div id="jd-risk-sidebar" class="jd-risk-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ll-footer">
+    <div><strong>Juridiff</strong> — Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong>. Local Legal Redline Engine.</div>
+    <div>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a> &nbsp;•&nbsp;
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">linkedin.com/in/lucasbritomaia</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
